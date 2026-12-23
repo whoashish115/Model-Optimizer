@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Installation for Linux - Model Optimizer 0.0.1.dev1+g4de946c50</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Installation for Windows" href="windows/_installation_for_Windows.html" /><link rel="prev" title="Installation" href="2_installation.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Installation for Linux - Model Optimizer 0.0.1.dev1+ga0499c7c5</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Installation for Windows" href="windows/_installation_for_Windows.html" /><link rel="prev" title="Installation" href="2_installation.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
@@ -623,6 +623,14 @@ listed:</p>
 <p>Uninstalling <code class="docutils literal notranslate"><span class="pre">onnxruntime</span></code> after <code class="docutils literal notranslate"><span class="pre">onnxruntime-gpu</span></code> is installed deletes files that both
 packages share. If that happened, reinstall the GPU package with
 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--force-reinstall</span> <span class="pre">--no-deps</span> <span class="pre">&quot;onnxruntime-gpu~=1.32.0&quot;</span></code>.</p>
+<p>Switching back to the CPU-only ONNX Runtime works the same way in reverse: installing <code class="docutils literal notranslate"><span class="pre">[onnx]</span></code>
+or <code class="docutils literal notranslate"><span class="pre">[all]</span></code> does not remove <code class="docutils literal notranslate"><span class="pre">onnxruntime-gpu</span></code>. Uninstall it first, then check that only
+<code class="docutils literal notranslate"><span class="pre">CPUExecutionProvider</span></code> (and <code class="docutils literal notranslate"><span class="pre">AzureExecutionProvider</span></code>) is listed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span data-line="1">pip<span class="w"> </span>uninstall<span class="w"> </span>-y<span class="w"> </span>onnxruntime-gpu
+</span><span data-line="2">pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">"nvidia-modelopt[all]"</span>
+</span><span data-line="3">python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import onnxruntime as ort; print(ort.get_available_providers())"</span>
+</span></pre></div>
+</div>
 </li>
 </ul>
 <p><strong>CUDA 12.8 alternative on Linux x86-64</strong></p>
